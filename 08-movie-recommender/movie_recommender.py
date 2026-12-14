@@ -1,3 +1,5 @@
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
@@ -12,7 +14,7 @@ from tkinter import messagebox
 
 
 # Load the dataset
-movies_df = pd.read_csv('movies-withnull.csv')
+movies_df = pd.read_csv(os.path.join(HERE, 'movies_with_missing_values.csv'))
 
 # Split the 'Genre' column and create binary columns
 genres_split = movies_df['Genre'].str.split(',', expand=True)
@@ -82,7 +84,6 @@ movies_df.loc[movies_df['Rating'].isnull(), 'Rating'] = predicted_ratings
 
 # Compare with actual values
 # Load the second CSV file which contains the actual ratings
-movies_df_actual = pd.read_csv('movies.csv')
 '''
 # You can compare using various methods, such as computing the mean squared error
 mse = mean_squared_error(movies_df_actual['Rating'], movies_df['Rating'])

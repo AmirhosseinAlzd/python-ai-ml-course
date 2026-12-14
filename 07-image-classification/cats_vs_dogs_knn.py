@@ -11,8 +11,9 @@ from sklearn.metrics import accuracy_score
 # -----------------------------
 # 🐱🐶 2. مسیر پوشه‌ها
 # -----------------------------
-cat_path = "cats"
-dog_path = "dogs"
+HERE = os.path.dirname(os.path.abspath(__file__))
+cat_path = os.path.join(HERE, "cats")
+dog_path = os.path.join(HERE, "dogs")
 
 data = []  
 labels = [] 
@@ -55,7 +56,7 @@ y_pred = model.predict(X_test)
 accuracy = accuracy_score(y_test, y_pred)
 print(f"دقت مدل با k={k}: {accuracy * 100:.2f}%")
 
-test_image_path = "test.jpg"  
+test_image_path = os.path.join(HERE, "test.jpg")  
 test_img = imread(test_image_path)
 test_img_resized = resize(test_img, (100, 100))
 test_img_flat = test_img_resized.flatten().reshape(1, -1)  
